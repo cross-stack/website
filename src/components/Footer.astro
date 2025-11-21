@@ -1,0 +1,123 @@
+---
+/**
+ * Footer Component
+ * Site footer with branding and metadata
+ */
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__content">
+      <div class="footer__branding">
+        <h2 class="footer__title">CrossStack</h2>
+        <p class="footer__tagline">
+          Democratizing scientific truth through behavioral science-informed technology
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <nav aria-label="Footer navigation">
+          <ul class="footer__nav">
+            <li><a href="/" class="footer__link">Home</a></li>
+            <li><a href="/field-guide" class="footer__link">Field Guide</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        &copy; {currentYear} CrossStack PBC. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--bg-footer);
+    color: var(--text-on-dark);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-8);
+    margin-top: auto;
+  }
+
+  .footer__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  @media (min-width: 768px) {
+    .footer__content {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .footer__branding {
+    max-width: 500px;
+  }
+
+  .footer__title {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-pure-white);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer__tagline {
+    font-size: var(--font-size-small);
+    line-height: var(--line-height-body);
+    opacity: 0.9;
+    margin: 0;
+  }
+
+  .footer__nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .footer__link {
+    color: var(--text-on-dark);
+    text-decoration: none;
+    font-size: var(--font-size-body);
+    transition: color var(--transition-fast);
+    opacity: 0.9;
+  }
+
+  .footer__link:hover {
+    color: var(--color-sky-gradient-light);
+    opacity: 1;
+  }
+
+  .footer__link:focus-visible {
+    outline: 2px solid var(--color-sky-gradient-light);
+    outline-offset: 2px;
+    border-radius: var(--radius-small);
+  }
+
+  .footer__bottom {
+    padding-top: var(--space-6);
+    text-align: center;
+  }
+
+  .footer__copyright {
+    font-size: var(--font-size-small);
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .footer__links {
+      order: -1;
+    }
+  }
+</style>

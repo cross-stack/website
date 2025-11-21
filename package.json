@@ -1,0 +1,24 @@
+{
+  "name": "crossstack-website",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "CrossStack PBC public landing site and documentation hub",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.0",
+    "@astrojs/mdx": "^4.3.12",
+    "astro": "^5.16.0",
+    "typescript": "^5.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.0"
+  }
+}

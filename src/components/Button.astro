@@ -1,0 +1,109 @@
+---
+/**
+ * Button Component
+ * Accessible, semantic button following CrossStack brand guidelines
+ */
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+}
+
+const { variant = 'primary', href, type = 'button', class: className = '' } = Astro.props;
+const Component = href ? 'a' : 'button';
+---
+
+<Component
+  href={href}
+  type={!href ? type : undefined}
+  class:list={['btn', `btn--${variant}`, className]}
+>
+  <slot />
+</Component>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-button);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-button);
+    text-align: center;
+    text-decoration: none;
+    border: 2px solid transparent;
+    border-radius: var(--radius-default);
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+    white-space: nowrap;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--color-accessible-sky);
+    outline-offset: 2px;
+  }
+
+  /* Primary Button - Accessible Coral */
+  .btn--primary {
+    background-color: var(--color-cta-primary);
+    color: var(--color-pure-white);
+    border-color: var(--color-cta-primary);
+  }
+
+  .btn--primary:hover {
+    background-color: #d64839;
+    border-color: #d64839;
+    color: var(--color-pure-white);
+  }
+
+  /* Secondary Button - Accessible Sky */
+  .btn--secondary {
+    background-color: var(--color-cta-secondary);
+    color: var(--color-pure-white);
+    border-color: var(--color-cta-secondary);
+  }
+
+  .btn--secondary:hover {
+    background-color: #2378b8;
+    border-color: #2378b8;
+    color: var(--color-pure-white);
+  }
+
+  /* Outline Button - Accessible Sky */
+  .btn--outline {
+    background-color: transparent;
+    color: var(--color-cta-secondary);
+    border-color: var(--color-cta-secondary);
+  }
+
+  .btn--outline:hover {
+    background-color: var(--color-cta-secondary);
+    color: var(--color-pure-white);
+  }
+
+  /* Disabled state */
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+</style>
