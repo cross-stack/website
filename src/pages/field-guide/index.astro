@@ -1,0 +1,335 @@
+---
+/**
+ * Field Guide Landing Page
+ * Placeholder for the Cognitive Engineering Field Guide
+ */
+
+import Layout from '../../components/Layout.astro';
+import Button from '../../components/Button.astro';
+import Card from '../../components/Card.astro';
+---
+
+<Layout
+  title="Cognitive Engineering Field Guide - CrossStack"
+  description="An evidence-based guide to cognitive engineering, behavioral science, and developer team dynamics."
+>
+  <!-- Field Guide Hero -->
+  <section class="field-guide-hero">
+    <div class="container">
+      <div class="field-guide-hero__content">
+        <h1 class="field-guide-hero__title">Cognitive Engineering Field Guide</h1>
+        <p class="field-guide-hero__subtitle">
+          A living document exploring the intersection of behavioral science, software development,
+          and team dynamics.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="section intro">
+    <div class="container">
+      <div class="intro__content">
+        <h2>What is Cognitive Engineering?</h2>
+        <p>
+          Cognitive engineering applies insights from psychology, neuroscience, and behavioral
+          science to design systems that work <em>with</em> human cognition rather than against it.
+          In software development, this means creating tools, processes, and team structures that
+          reduce cognitive load, minimize bias, and maximize collaborative potential.
+        </p>
+        <p>
+          This field guide will explore evidence-based approaches to building better software
+          systems and healthier development teams. It's a work in progress, growing alongside our
+          research and community contributions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Topics -->
+  <section class="section topics">
+    <div class="container">
+      <h2 class="topics__title">Topics We'll Cover</h2>
+      <div class="topics__grid">
+        <Card>
+          <h3>Cognitive Load Management</h3>
+          <p>
+            Understanding working memory limitations and designing systems that respect cognitive
+            constraints.
+          </p>
+        </Card>
+
+        <Card>
+          <h3>Behavioral Nudges in Development</h3>
+          <p>
+            How subtle design choices can encourage best practices and reduce friction in developer
+            workflows.
+          </p>
+        </Card>
+
+        <Card>
+          <h3>Team Dynamics & Collaboration</h3>
+          <p>
+            Evidence-based approaches to building psychologically safe, high-performing development
+            teams.
+          </p>
+        </Card>
+
+        <Card>
+          <h3>Bias Recognition & Mitigation</h3>
+          <p>
+            Identifying cognitive biases in technical decision-making and implementing systems to
+            counteract them.
+          </p>
+        </Card>
+
+        <Card>
+          <h3>Information Architecture</h3>
+          <p>
+            Structuring documentation and codebases to align with how developers actually think and
+            learn.
+          </p>
+        </Card>
+
+        <Card>
+          <h3>Feedback Loops & Learning</h3>
+          <p>
+            Creating tight feedback cycles that accelerate learning and reduce errors in software
+            systems.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framework Preview -->
+  <section class="section framework">
+    <div class="container">
+      <div class="framework__content">
+        <h2>The BID Framework</h2>
+        <p>
+          At the core of our approach is the <strong>BID Framework</strong> (Behavioral-Informed
+          Design), a systematic method for applying cognitive science to software development:
+        </p>
+        <div class="framework__stages">
+          <div class="framework__stage framework__stage--notice">
+            <h3>Notice</h3>
+            <p>Observe behavior patterns and pain points</p>
+          </div>
+          <div class="framework__stage framework__stage--interpret">
+            <h3>Interpret</h3>
+            <p>Apply cognitive science to understand root causes</p>
+          </div>
+          <div class="framework__stage framework__stage--anticipate">
+            <h3>Anticipate</h3>
+            <p>Predict responses to interventions</p>
+          </div>
+          <div class="framework__stage framework__stage--structure">
+            <h3>Structure</h3>
+            <p>Design systems that guide better outcomes</p>
+          </div>
+          <div class="framework__stage framework__stage--validate">
+            <h3>Validate</h3>
+            <p>Measure impact and iterate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coming Soon -->
+  <section class="section placeholder">
+    <div class="container">
+      <div class="placeholder__content">
+        <h2>Content In Development</h2>
+        <p>
+          This field guide is actively being written and will be expanded regularly with new
+          chapters, case studies, and practical exercises. Each section will be peer-reviewed and
+          grounded in published research.
+        </p>
+        <p>
+          In the meantime, explore our <a href="/">main site</a> to learn more about CrossStack
+          Society's mission and upcoming projects.
+        </p>
+        <div class="placeholder__action">
+          <Button href="/" variant="outline">Back to Home</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Field Guide Hero */
+  .field-guide-hero {
+    background: var(--gradient-sky-subtle);
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .field-guide-hero__content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .field-guide-hero__title {
+    font-size: var(--font-size-display);
+    margin-bottom: var(--space-4);
+  }
+
+  .field-guide-hero__subtitle {
+    font-size: 1.25rem;
+    line-height: var(--line-height-body);
+    color: var(--text-primary);
+  }
+
+  /* Introduction */
+  .intro {
+    background-color: var(--bg-card);
+  }
+
+  .intro__content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .intro__content h2 {
+    margin-bottom: var(--space-6);
+  }
+
+  .intro__content p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  /* Topics Grid */
+  .topics__title {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .topics__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .topics__grid h3 {
+    font-size: var(--font-size-h3);
+    color: var(--text-heading);
+    margin-bottom: var(--space-3);
+  }
+
+  /* Framework Section */
+  .framework {
+    background-color: var(--bg-card);
+  }
+
+  .framework__content {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .framework__content h2 {
+    text-align: center;
+    margin-bottom: var(--space-4);
+  }
+
+  .framework__content > p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .framework__stages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .framework__stage {
+    padding: var(--space-6);
+    border-radius: var(--radius-default);
+    text-align: center;
+    color: var(--text-on-dark);
+    transition: transform var(--transition-fast);
+  }
+
+  .framework__stage:hover {
+    transform: translateY(-4px);
+  }
+
+  .framework__stage h3 {
+    color: inherit;
+    font-size: var(--font-size-h3);
+    margin-bottom: var(--space-2);
+  }
+
+  .framework__stage p {
+    font-size: var(--font-size-small);
+    margin: 0;
+    opacity: 0.95;
+  }
+
+  /* BID Framework Colors (from brand guide) */
+  .framework__stage--notice {
+    background-color: var(--color-deep-indigo);
+  }
+
+  .framework__stage--interpret {
+    background-color: var(--color-pastel-indigo);
+  }
+
+  .framework__stage--anticipate {
+    background-color: var(--color-accessible-coral);
+  }
+
+  .framework__stage--structure {
+    background-color: var(--color-system-teal);
+  }
+
+  .framework__stage--validate {
+    background-color: var(--color-sky-gradient-light);
+    color: var(--text-heading);
+  }
+
+  /* Placeholder Section */
+  .placeholder__content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .placeholder__content h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .placeholder__content p {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+
+  .placeholder__action {
+    margin-top: var(--space-6);
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .field-guide-hero__title {
+      font-size: 2rem;
+    }
+
+    .topics__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .framework__stages {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,241 @@
+---
+/**
+ * Home Page
+ * CrossStack landing page with hero section and mission statement
+ */
+
+import Layout from '../components/Layout.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+---
+
+<Layout title="CrossStack - Democratizing Scientific Truth">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__background"></div>
+    <div class="container hero__container">
+      <div class="hero__content">
+        <h1 class="hero__title">CrossStack</h1>
+        <p class="hero__subtitle">
+          Democratizing access to scientific truth, amplifying marginalized voices, and
+          revolutionizing developer team dynamics through behavioral science-informed technology.
+        </p>
+        <div class="hero__actions">
+          <Button href="/field-guide" variant="primary">
+            Explore the Field Guide
+          </Button>
+          <Button href="/field-guide" variant="outline">
+            Learn More
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="section mission">
+    <div class="container">
+      <h2 class="mission__title">Our Mission</h2>
+      <div class="mission__content">
+        <p class="mission__text">
+          We believe that access to rigorous, evidence-based knowledge should not be limited by
+          institutional affiliation, economic status, or geographical location. CrossStack is
+          building tools and frameworks that empower researchers, developers, and communities to
+          collaborate transparently, validate findings collectively, and make science truly open.
+        </p>
+        <p class="mission__text">
+          By applying principles from behavioral science and cognitive engineering, we're creating
+          systems that naturally encourage best practices, reduce bias, and amplify diverse
+          perspectives in both scientific research and software development.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section features">
+    <div class="container">
+      <h2 class="features__title">What We're Building</h2>
+      <div class="features__grid">
+        <Card title="Cognitive Engineering Field Guide">
+          <p>
+            A living document exploring the intersection of behavioral science, software
+            development, and team dynamics. Learn evidence-based approaches to building better
+            systems and teams.
+          </p>
+        </Card>
+
+        <Card title="Open Science Tools">
+          <p>
+            Platforms that make research collaboration transparent, accessible, and equitable.
+            Share findings, validate results, and contribute to the scientific commons.
+          </p>
+        </Card>
+
+        <Card title="Developer Dynamics Framework">
+          <p>
+            Practical frameworks for improving team collaboration, reducing cognitive load, and
+            creating environments where diverse perspectives thrive.
+          </p>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coming Soon Section -->
+  <section class="section coming-soon">
+    <div class="container">
+      <div class="coming-soon__content">
+        <h2 class="coming-soon__title">More Coming Soon</h2>
+        <p class="coming-soon__text">
+          We're actively developing new resources, tools, and documentation. Check back regularly
+          for updates, or explore our Cognitive Engineering Field Guide to get started.
+        </p>
+        <div class="coming-soon__action">
+          <Button href="/field-guide" variant="secondary">
+            Get Started with the Field Guide
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero Section */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .hero__background {
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-sky);
+    opacity: 0.15;
+    z-index: -1;
+  }
+
+  .hero__container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero__title {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-heading);
+    margin-bottom: var(--space-6);
+    line-height: var(--line-height-display);
+  }
+
+  .hero__subtitle {
+    font-size: 1.25rem;
+    line-height: var(--line-height-body);
+    color: var(--text-primary);
+    margin-bottom: var(--space-8);
+  }
+
+  .hero__actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Mission Section */
+  .mission {
+    background-color: var(--bg-card);
+  }
+
+  .mission__title {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .mission__content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .mission__text {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+  }
+
+  /* Features Section */
+  .features__title {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .features__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+
+  /* Coming Soon Section */
+  .coming-soon {
+    background: var(--gradient-sky-subtle);
+  }
+
+  .coming-soon__content {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .coming-soon__title {
+    margin-bottom: var(--space-4);
+  }
+
+  .coming-soon__text {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    margin-bottom: var(--space-6);
+  }
+
+  .coming-soon__action {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 60vh;
+      padding-top: var(--space-8);
+      padding-bottom: var(--space-8);
+    }
+
+    .hero__title {
+      font-size: 2.5rem;
+    }
+
+    .hero__subtitle {
+      font-size: 1.125rem;
+    }
+
+    .hero__actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .features__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

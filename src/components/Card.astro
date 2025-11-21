@@ -1,0 +1,78 @@
+---
+/**
+ * Card Component
+ * Flexible content container following CrossStack brand guidelines
+ */
+
+interface Props {
+  title?: string;
+  href?: string;
+  class?: string;
+}
+
+const { title, href, class: className = '' } = Astro.props;
+const Component = href ? 'a' : 'div';
+---
+
+<Component href={href} class:list={['card', { 'card--link': href }, className]}>
+  {title && <h3 class="card__title">{title}</h3>}
+  <div class="card__content">
+    <slot />
+  </div>
+</Component>
+
+<style>
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-default);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-sm);
+    transition:
+      box-shadow var(--transition-fast),
+      transform var(--transition-fast),
+      border-color var(--transition-fast);
+  }
+
+  .card--link {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .card--link:hover {
+    border-color: var(--color-accessible-sky);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card--link:focus-visible {
+    outline: 2px solid var(--color-accessible-sky);
+    outline-offset: 2px;
+    border-radius: var(--radius-default);
+  }
+
+  .card__title {
+    color: var(--text-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-4);
+  }
+
+  .card__content {
+    color: var(--text-primary);
+  }
+
+  .card__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Hover effect for linked cards */
+  .card--link .card__title {
+    transition: color var(--transition-fast);
+  }
+
+  .card--link:hover .card__title {
+    color: var(--color-accessible-sky);
+  }
+</style>
